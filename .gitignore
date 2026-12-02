@@ -36,3 +36,6 @@ agent/dados/
 
 # Guias de execução: receita passo a passo, não entram no repositório
 docs/guias/
+
+# Configuração local do OpenCode (skills), não entra no repositório
+.opencode/
