@@ -39,3 +39,7 @@ docs/guias/
 
 # Configuração local do OpenCode (skills), não entra no repositório
 .opencode/
+
+# Configuração interna do agente de IA (não faz parte da entrega)
+AGENTS.md
+opencode.json
