@@ -1,0 +1,129 @@
+# Painel do TCIOT, organizado por contexto.
+title: TCIOT
+views:
+  - title: Casa
+    path: casa
+    icon: mdi:home-thermometer
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Clima agora
+          - type: gauge
+            entity: sensor.temperatura_sala
+            name: Temperatura
+            min: 10
+            max: 45
+            needle: true
+            severity:
+              green: 10
+              yellow: 28
+              red: 30
+          - type: gauge
+            entity: sensor.umidade_sala
+            name: Umidade
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              red: 0
+              yellow: 30
+              green: 40
+          - type: markdown
+            content: >-
+              Alerta automático no WhatsApp quando a temperatura chega a **30 °C**.
+              Faixa amarela: atenção. Faixa vermelha: alerta.
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dispositivos
+          - type: tile
+            entity: switch.ventilador
+            name: Ventilador
+            tap_action:
+              action: toggle
+          - type: tile
+            entity: switch.lampada
+            name: Lâmpada
+            tap_action:
+              action: toggle
+          - type: tile
+            entity: switch.bomba
+            name: Bomba
+            tap_action:
+              action: toggle
+          - type: markdown
+            content: >-
+              A bomba desliga sozinha depois de **10 min**. Pelo WhatsApp, ligar a bomba
+              pede confirmação.
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Simulação e sistema
+          - type: entities
+            entities:
+              - entity: select.cenario_simulador
+                name: Cenário do simulador
+              - entity: binary_sensor.bot_whatsapp
+                name: Bot WhatsApp
+              - entity: binary_sensor.agente_llm
+                name: Agente LLM
+          - type: entities
+            title: Automações fixas
+            entities:
+              - entity: automation.alerta_de_temperatura_alta
+                name: Alerta de 30 °C
+              - entity: automation.alerta_de_sensor_sem_dados
+                name: Sensor sem dados
+              - entity: automation.bomba_tempo_maximo
+                name: "Bomba: tempo máximo"
+
+  - title: Histórico
+    path: historico
+    icon: mdi:chart-line
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Últimas horas
+          - type: history-graph
+            title: Temperatura e umidade (3 h)
+            hours_to_show: 3
+            entities:
+              - entity: sensor.temperatura_sala
+                name: Temperatura
+              - entity: sensor.umidade_sala
+                name: Umidade
+          - type: statistics-graph
+            title: Temperatura (24 h, média, mínima e máxima)
+            entities:
+              - sensor.temperatura_sala
+            days_to_show: 1
+            period: 5minute
+            chart_type: line
+            stat_types:
+              - mean
+              - min
+              - max
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Eventos
+          - type: logbook
+            title: O que aconteceu (6 h)
+            hours_to_show: 6
+            entities:
+              - switch.ventilador
+              - switch.lampada
+              - switch.bomba
+              - select.cenario_simulador
+              - automation.alerta_de_temperatura_alta
+              - automation.alerta_de_sensor_sem_dados
+              - automation.bomba_tempo_maximo

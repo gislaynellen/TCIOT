@@ -1,0 +1,30 @@
+# Home Assistant + broker Mosquitto do projeto TCIOT.
+# Subir: docker compose up -d    Parar: docker compose down
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: tciot-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_dados:/mosquitto/data
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: tciot-homeassistant
+    restart: unless-stopped
+    environment:
+      TZ: America/Fortaleza
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./homeassistant:/config
+      - ha_banco:/data
+    depends_on:
+      - mosquitto
+
+volumes:
+  mosquitto_dados:
+  ha_banco:

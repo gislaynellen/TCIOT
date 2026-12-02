@@ -1,0 +1,105 @@
+# Home Assistant do projeto TCIOT.
+
+# Conjunto padrão de integrações (histórico, logbook, interface etc.). Não remover.
+default_config:
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# O banco do histórico fica num volume do Docker, fora da pasta do Windows.
+# SQLite em pasta compartilhada com o Windows pode travar ou corromper.
+# Se usarem Home Assistant OS (VM ou Raspberry), apaguem este bloco.
+recorder:
+  db_url: sqlite:////data/home-assistant_v2.db
+  purge_keep_days: 7
+
+# Painel em YAML, versionado junto com o código.
+lovelace:
+  dashboards:
+    painel-tciot:
+      mode: yaml
+      title: TCIOT
+      icon: mdi:home-thermometer
+      show_in_sidebar: true
+      filename: dashboard.yaml
+
+mqtt:
+  sensor:
+    - name: "Temperatura Sala"
+      unique_id: tciot_temperatura_sala
+      state_topic: "casa/sala/clima"
+      value_template: "{{ value_json.temperatura }}"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+      suggested_display_precision: 1
+      expire_after: 30
+      availability_topic: "casa/sala/clima/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    - name: "Umidade Sala"
+      unique_id: tciot_umidade_sala
+      state_topic: "casa/sala/clima"
+      value_template: "{{ value_json.umidade }}"
+      unit_of_measurement: "%"
+      device_class: humidity
+      state_class: measurement
+      suggested_display_precision: 1
+      expire_after: 30
+      availability_topic: "casa/sala/clima/status"
+      payload_available: "online"
+      payload_not_available: "offline"
+
+  binary_sensor:
+    - name: "Bot WhatsApp"
+      unique_id: tciot_bot_status
+      state_topic: "bot/status"
+      payload_on: "online"
+      payload_off: "offline"
+      device_class: connectivity
+
+    - name: "Agente LLM"
+      unique_id: tciot_agente_status
+      state_topic: "agente/status"
+      payload_on: "online"
+      payload_off: "offline"
+      device_class: connectivity
+
+  switch:
+    - name: "Ventilador"
+      unique_id: tciot_ventilador
+      command_topic: "casa/ventilador/set"
+      state_topic: "casa/ventilador/state"
+      payload_on: "ON"
+      payload_off: "OFF"
+      icon: mdi:fan
+
+    - name: "Lâmpada"
+      unique_id: tciot_lampada
+      command_topic: "casa/lampada/set"
+      state_topic: "casa/lampada/state"
+      payload_on: "ON"
+      payload_off: "OFF"
+      icon: mdi:lightbulb
+
+    - name: "Bomba"
+      unique_id: tciot_bomba
+      command_topic: "casa/bomba/set"
+      state_topic: "casa/bomba/state"
+      payload_on: "ON"
+      payload_off: "OFF"
+      icon: mdi:water-pump
+
+  select:
+    - name: "Cenário Simulador"
+      unique_id: tciot_cenario_simulador
+      command_topic: "casa/simulador/cenario/set"
+      state_topic: "casa/simulador/cenario"
+      options:
+        - "normal"
+        - "onda_calor"
+        - "queda_umidade"
+        - "falha"
+      icon: mdi:weather-sunny-alert

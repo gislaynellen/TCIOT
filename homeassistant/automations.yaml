@@ -1,0 +1,58 @@
+# Automações fixas do TCIOT. Nenhuma delas depende do LLM nem do agente:
+# o Home Assistant publica direto em bot/saida e o bot entrega no WhatsApp.
+
+- id: tciot_alerta_temperatura_alta
+  alias: "Alerta de temperatura alta"
+  description: "Regra fixa: temperatura >= 30 °C manda alerta no WhatsApp. Pausa de 5 min entre alertas."
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: template
+      value_template: "{{ states('sensor.temperatura_sala') | float(0) >= 30 }}"
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: "bot/saida"
+        payload: >-
+          {{ {'para': 'todos', 'origem': 'automacao_ha',
+              'texto': '⚠️ Alerta automático: a temperatura da sala chegou a '
+                ~ states('sensor.temperatura_sala') ~ ' °C (limite: 30 °C). '
+                ~ 'Para ligar o ventilador, responda /ligar ventilador'} | to_json }}
+    - delay: "00:05:00"
+
+- id: tciot_bomba_tempo_maximo
+  alias: "Bomba: tempo máximo"
+  description: "Regra fixa: a bomba desliga sozinha depois de 10 minutos ligada."
+  mode: single
+  triggers:
+    - trigger: state
+      entity_id: switch.bomba
+      to: "on"
+      for: "00:10:00"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.bomba
+    - action: mqtt.publish
+      data:
+        topic: "bot/saida"
+        payload: >-
+          {{ {'para': 'todos', 'origem': 'automacao_ha',
+              'texto': '💧 A bomba ficou 10 min ligada e foi desligada pelo limite de segurança.'} | to_json }}
+
+- id: tciot_alerta_sensor_sem_dados
+  alias: "Alerta de sensor sem dados"
+  description: "Regra fixa: avisa no WhatsApp quando o sensor fica 30 s sem mandar dados."
+  mode: single
+  triggers:
+    - trigger: state
+      entity_id: sensor.temperatura_sala
+      to: "unavailable"
+      for: "00:00:30"
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: "bot/saida"
+        payload: >-
+          {{ {'para': 'todos', 'origem': 'automacao_ha',
+              'texto': '⚠️ O sensor da sala está há 30 s sem mandar dados. Confira o simulador.'} | to_json }}
