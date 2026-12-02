@@ -1,0 +1,38 @@
+# Segredos
+.env
+
+# Sessão do WhatsApp (nunca versionar)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Dependências
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Home Assistant: arquivos gerados enquanto ele roda
+homeassistant/.storage/
+homeassistant/.cloud/
+homeassistant/deps/
+homeassistant/tts/
+homeassistant/blueprints/
+homeassistant/custom_components/
+homeassistant/secrets.yaml
+homeassistant/*.db
+homeassistant/*.db-*
+homeassistant/*.log*
+homeassistant/.HA_VERSION
+homeassistant/.ha_run.lock
+
+# Mosquitto
+mosquitto/config/passwd
+mosquitto/data/
+mosquitto/log/
+
+# Agente: log de auditoria e alertas guardam números de telefone
+agent/logs/
+agent/dados/
+
+# Guias de execução: receita passo a passo, não entram no repositório
+docs/guias/
