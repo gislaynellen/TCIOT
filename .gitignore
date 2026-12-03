@@ -13,6 +13,7 @@ __pycache__/
 
 # Home Assistant: arquivos gerados enquanto ele roda
 homeassistant/.storage/
+homeassistant/.cache/
 homeassistant/.cloud/
 homeassistant/deps/
 homeassistant/tts/
