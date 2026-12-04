@@ -5,6 +5,8 @@ Dupla: Gislayne Ellen e Luana Karolina.
 
 Vídeo de apresentação: COLOQUE-AQUI-O-LINK-DO-VIDEO
 
+Documento final: [docs/documento_final.pdf](docs/documento_final.pdf)
+
 ## O que o sistema faz
 
 - Um simulador publica temperatura e umidade da sala no MQTT, com quatro cenários: normal, onda de calor, queda de umidade e falha do sensor.
@@ -12,6 +14,12 @@ Vídeo de apresentação: COLOQUE-AQUI-O-LINK-DO-VIDEO
 - Uma automação fixa, sem LLM, manda alerta no WhatsApp quando a temperatura chega a 30 °C.
 - Pelo WhatsApp dá para controlar ventilador, lâmpada e bomba com comandos simples, como `/ligar ventilador`, ou em linguagem natural.
 - Um agente LLM com cinco ferramentas interpreta os pedidos, consulta o Home Assistant e age dentro das regras de segurança.
+
+## Painel
+
+![Aba Casa do painel TCIOT](docs/img/painel-casa.png)
+
+![Aba Histórico do painel TCIOT](docs/img/painel-historico.png)
 
 ## Arquitetura
 
@@ -31,10 +39,10 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Requisitos
 
-- Windows 10 ou 11 com Docker Desktop (ou Linux com Docker)
+- Windows 10 ou 11 com Docker Desktop. No Linux ou macOS, use Docker e os comandos equivalentes.
 - Python 3.12 ou mais novo
 - Node.js 20 ou mais novo
-- Um número de WhatsApp secundário para o bot
+- Um celular com chip e conta de WhatsApp secundária para o bot
 - Chave de uma API de LLM no padrão Chat Completions, ou um modelo local (Ollama ou LM Studio)
 
 ## Instalação
@@ -52,7 +60,9 @@ python -m venv .venv
 cd bot; npm install; cd ..
 ```
 
-A instalação resumida está acima. O passo a passo detalhado usado pela dupla não faz parte do repositório.
+Os comandos são de PowerShell no Windows. No Linux ou macOS, use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` e `cd bot && npm install`.
+
+Depois de criar o usuário e a integração MQTT, o painel e as automações já vêm da pasta `homeassistant/`. O `configuration.yaml` carrega os dois automaticamente.
 
 ## Como rodar
 
@@ -64,6 +74,8 @@ Cada programa num terminal, a partir da raiz do repositório:
 | Agente | `.venv\Scripts\python agent\agent.py` |
 | Bot | `cd bot; node index.js` |
 
+Os comandos são de PowerShell. No Linux ou macOS, troque `.venv\Scripts\python` por `.venv/bin/python` e `cd bot; node index.js` por `cd bot && node index.js`.
+
 Para testar o agente sem WhatsApp: `.venv\Scripts\python agent\conversar.py`.
 
 ## Exemplos de uso pelo WhatsApp
@@ -72,6 +84,9 @@ Para testar o agente sem WhatsApp: `.venv\Scripts\python agent\conversar.py`.
 |---|---|
 | `/status` | Mostra temperatura, umidade e estado dos dispositivos, sem usar o LLM |
 | `/ligar ventilador` | Liga o ventilador, sem usar o LLM |
+| `/desligar ventilador` | Desliga o ventilador, sem usar o LLM |
+| `/alertas` | Lista os alertas personalizados do número |
+| `/ajuda` | Lista os comandos disponíveis |
 | Tá quente aí? Liga o ventilador se passar de 28°. | O agente lê o sensor e só liga se a temperatura passar de 28 °C |
 | Como foi a temperatura nas últimas 3 horas? | Média, mínima, máxima e tendência, a partir do histórico do Home Assistant |
 | Me avisa quando a umidade cair abaixo de 40%. | Cria um alerta personalizado |
@@ -89,6 +104,8 @@ Para testar o agente sem WhatsApp: `.venv\Scripts\python agent\conversar.py`.
 | Log de auditoria | `agent/logs/auditoria.jsonl` guarda quem pediu, o que o agente entendeu e o que foi executado |
 | Fallback | As automações do HA não dependem do agente. Os comandos com `/` funcionam mesmo com o LLM fora do ar |
 
+Testamos a lista com o número real de outra pessoa: a mensagem foi ignorada e não chegou ao agente.
+
 Senhas, tokens e chaves ficam só no `.env`, que não é versionado. A sessão do WhatsApp (`.wwebjs_auth`) também não.
 
 ## Estrutura
@@ -101,7 +118,7 @@ Senhas, tokens e chaves ficam só no `.env`, que não é versionado. A sessão d
 ├── sensor/virtual_sensor.py    # simulador de sensor e dispositivos
 ├── bot/                        # ponte WhatsApp e MQTT (Node.js)
 ├── agent/                      # agente LLM, ferramentas e segurança (Python)
-└── docs/                       # arquitetura, documento final, análise comparativa e registro de IA
+└── docs/                       # arquitetura, documento final, análise comparativa, roteiro e registro de IA
 ```
 
 ## Uso de IA

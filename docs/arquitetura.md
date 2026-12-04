@@ -58,4 +58,5 @@ Dispositivos: `ventilador`, `lampada` e `bomba`.
 - **Leitura pelo HA, comando pelo MQTT.** As ferramentas de leitura usam a API REST do HA, para que as respostas venham dos dados reais registrados. Os comandos saem por MQTT, só para os três tópicos da allowlist.
 - **Confirmação no código.** A ferramenta da bomba não liga nada: ela guarda uma ação pendente. Só a resposta SIM do mesmo número, em até 60 s, executa a ação. O LLM não consegue confirmar sozinho.
 - **Bot sem decisão.** O bot só filtra números e repassa mensagens. Toda regra fica no agente e no HA.
+- **LID do WhatsApp.** Alguns remetentes chegam com um identificador LID em vez do telefone. O bot converte o LID no telefone real antes de comparar com `NUMEROS_AUTORIZADOS`. A conversão fica em cache para não repetir a consulta.
 - **Docker.** HA e Mosquitto sobem com um comando e a configuração do HA fica versionada no repositório.
