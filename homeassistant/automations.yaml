@@ -3,7 +3,7 @@
 
 - id: tciot_alerta_temperatura_alta
   alias: "Alerta de temperatura alta"
-  description: "Regra fixa: temperatura >= 30 °C manda alerta no WhatsApp. Pausa de 5 min entre alertas."
+  description: "Regra fixa: temperatura >= 30 °C manda alerta no WhatsApp. Espera de 5 min antes de aceitar outro alerta."
   mode: single
   max_exceeded: silent
   triggers:
@@ -42,7 +42,7 @@
 
 - id: tciot_alerta_sensor_sem_dados
   alias: "Alerta de sensor sem dados"
-  description: "Regra fixa: avisa no WhatsApp quando o sensor fica 30 s sem mandar dados."
+  description: "Regra fixa: avisa no WhatsApp quando o sensor fica cerca de 60 s sem dados (30 s para expirar e 30 s de confirmação)."
   mode: single
   triggers:
     - trigger: state
