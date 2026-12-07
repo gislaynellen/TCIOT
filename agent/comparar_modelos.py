@@ -5,7 +5,8 @@ escolheu a ferramenta certa, com os argumentos certos, e quanto tempo levou.
 Nada é acionado de verdade: só a primeira decisão do modelo é avaliada.
 
 Uso: python agent/comparar_modelos.py [--modelos modelo_a modelo_b] [--repeticoes 2]
-O resultado também é salvo em docs/analise-comparativa.md.
+O resultado também é salvo em docs/analise-comparativa.md, um arquivo local que
+não vai para o repositório.
 """
 
 import argparse

@@ -23,7 +23,7 @@ Revisamos tudo o que a IA produziu.
 | 2 | `homeassistant/automations.yaml` (30 °C, falha do sensor e limite da bomba) | Disparamos os cenários e conferimos os alertas no WhatsApp e no log do HA |
 | 3 | `agent/agent.py`, `agent/tools.py`, `agent/security.py` e `agent/llm.py` | Testamos as cinco ferramentas, a confirmação da bomba, a allowlist, o limite por minuto, o fallback e o log de auditoria |
 | 3 | Mensagens de ajuda e respostas do agente | Revisamos os textos e testamos os comandos com o LLM ligado e fora do ar |
-| 4 | `agent/comparar_modelos.py` e `docs/analise-comparativa.md` | Rodamos 13 pedidos x 3 repetições e conferimos a tabela de acertos e tempos |
+| 4 | `agent/comparar_modelos.py` e a análise comparativa gerada por ele | Rodamos 13 pedidos x 3 repetições e conferimos a tabela de acertos e tempos |
 | 4 | Rascunhos de `README.md`, `docs/arquitetura.md` e `docs/documento_final.md` | Revisamos os textos e conferimos os dados contra o sistema rodando |
 | 4 | Ajustes finais no `README.md`, em `docs/arquitetura.md`, nas descrições de `homeassistant/automations.yaml` e no `.gitignore` | Passamos o `check_config`, recarregamos as automações e conferimos os textos contra o sistema |
 | 4 | `docs/documento_final.pdf` e prints em `docs/img/` | Conferimos as três páginas do PDF, o diagrama renderizado e as duas abas do painel |

@@ -41,6 +41,13 @@ docs/guias/
 # Roteiro interno do vídeo: apoio da gravação, não entra no repositório
 docs/roteiro-video.md
 
+# Guia interno de estudo e apresentação: não entra no repositório
+docs/roteiro-apresentacao.md
+docs/roteiro-apresentacao.pdf
+
+# Análise comparativa gerada localmente: evidência interna, não entra no repositório
+docs/analise-comparativa.md
+
 # Configuração local do OpenCode (skills), não entra no repositório
 .opencode/
 
