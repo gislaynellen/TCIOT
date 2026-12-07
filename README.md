@@ -78,6 +78,10 @@ Os comandos são de PowerShell. No Linux ou macOS, troque `.venv\Scripts\python`
 
 Para testar o agente sem WhatsApp: `.venv\Scripts\python agent\conversar.py`.
 
+O terminal do bot mostra as mensagens recebidas e enviadas, com o número mascarado. O terminal do agente mostra as respostas. As ferramentas escolhidas e os resultados ficam em `agent/logs/auditoria.jsonl`.
+
+Para testar, mande a mensagem de outro número autorizado. O bot ignora mensagens enviadas pela própria conta (`fromMe`).
+
 ## Exemplos de uso pelo WhatsApp
 
 | Mensagem | O que acontece |
@@ -106,6 +110,8 @@ Para testar o agente sem WhatsApp: `.venv\Scripts\python agent\conversar.py`.
 
 Testamos a lista com o número real de outra pessoa: a mensagem foi ignorada e não chegou ao agente.
 
+O log de auditoria guarda o número completo de quem pediu. Ele fica fora do Git e não deve ser mostrado sem máscara.
+
 Senhas, tokens e chaves ficam só no `.env`, que não é versionado. A sessão do WhatsApp (`.wwebjs_auth`) também não.
 
 ## Estrutura
@@ -118,7 +124,7 @@ Senhas, tokens e chaves ficam só no `.env`, que não é versionado. A sessão d
 ├── sensor/virtual_sensor.py    # simulador de sensor e dispositivos
 ├── bot/                        # ponte WhatsApp e MQTT (Node.js)
 ├── agent/                      # agente LLM, ferramentas e segurança (Python)
-└── docs/                       # arquitetura, documento final, análise comparativa, roteiro e registro de IA
+└── docs/                       # arquitetura, documento final, análise comparativa e registro de IA
 ```
 
 ## Uso de IA
