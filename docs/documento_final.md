@@ -55,14 +55,6 @@ Decidimos manter a confirmação da bomba no código, não no prompt. O modelo p
 Implementamos dois desafios:
 
 - **Resumo diário inteligente.** Às 18h o agente busca 24 horas de histórico no HA e pede ao LLM um resumo curto com recomendação. Sem LLM, envia um resumo com os números. O comando `/resumo` gera o resumo na hora.
-- **Análise comparativa.** O script `agent/comparar_modelos.py` manda os mesmos 13 pedidos para dois modelos e mede a primeira ferramenta escolhida, os argumentos e o tempo de resposta.
-
-| Modelo | Ferramenta certa | Ferramenta e argumentos certos | Tempo médio |
-|---|---|---|---|
-| `deepseek-flash` | 100% | 100% | 1,1 s |
-| `deepseek-v4-pro` | 100% | 100% | 1,7 s |
-
-Os dois modelos acertaram todos os 13 pedidos nas 3 repetições, inclusive as recusas de pedidos fora do escopo. O Flash respondeu em 1,1 s em média e o Pro em 1,7 s. Como o Flash foi mais rápido e mais barato e manteve a precisão, ficou como modelo padrão do agente. O Pro ficou para a orquestração e para as tarefas mais complexas.
 
 ## 6. Testes e limitações
 
