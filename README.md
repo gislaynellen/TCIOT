@@ -3,7 +3,7 @@
 Projeto da Unidade III de IMD0907, Tecnologias de Comunicação para Internet das Coisas.
 Dupla: Gislayne Ellen e Luana Karolina.
 
-Vídeo de apresentação: COLOQUE-AQUI-O-LINK-DO-VIDEO
+Vídeo de apresentação: https://youtu.be/aReTDsN7ZjQ?feature=shared
 
 Documento final: [docs/documento_final.pdf](docs/documento_final.pdf)
 
