@@ -52,7 +52,7 @@ Decidimos manter a confirmação da bomba no código, não no prompt. O modelo p
 
 ## 5. Desafio criativo
 
-Implementamos dois desafios:
+Implementamos o desafio:
 
 - **Resumo diário inteligente.** Às 18h o agente busca 24 horas de histórico no HA e pede ao LLM um resumo curto com recomendação. Sem LLM, envia um resumo com os números. O comando `/resumo` gera o resumo na hora.
 
