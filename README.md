@@ -5,8 +5,6 @@ Dupla: Gislayne Ellen e Luana Karolina.
 
 Vídeo de apresentação: https://youtu.be/aReTDsN7ZjQ?feature=shared
 
-Documento final: [docs/documento_final.pdf](docs/documento_final.pdf)
-
 ## O que o sistema faz
 
 - Um simulador publica temperatura e umidade da sala no MQTT, com quatro cenários: normal, onda de calor, queda de umidade e falha do sensor.
