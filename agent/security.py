@@ -1,6 +1,6 @@
 """Requisito de segurança
 
-Reúne as regras que não dependem do LLM:
+Reúne as regras que não dependem do LLM
 - allowlist de dispositivos e tópicos MQTT
 - números autorizados
 - limite de mensagens por minuto
