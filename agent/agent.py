@@ -1,4 +1,4 @@
-"""Agente LLM do projeto TCIOT.
+"""Agente LLM
 
 Escuta bot/entrada, aplica a camada de segurança e responde em bot/saida.
 Mensagens que começam com "/" são comandos simples e não usam o LLM:
@@ -176,8 +176,7 @@ class Agente:
                 self.auditoria.registrar(tipo="confirmacao", de=numero, texto=texto, executado="cancelado")
                 self.responder(numero, chat, "Tudo bem, cancelei.")
                 return
-            # Qualquer outra mensagem cancela a pendência e segue o fluxo normal.
-
+         
         # 4. Comandos simples (sem LLM) ou conversa com o LLM.
         if texto.startswith("/"):
             self.comando(ctx, texto)
