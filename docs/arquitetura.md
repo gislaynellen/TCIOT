@@ -60,3 +60,4 @@ Dispositivos: `ventilador`, `lampada` e `bomba`.
 - **Bot sem decisão.** O bot só filtra números e repassa mensagens. Toda regra fica no agente e no HA.
 - **LID do WhatsApp.** Alguns remetentes chegam com um identificador LID em vez do telefone. O bot converte o LID no telefone real antes de comparar com `NUMEROS_AUTORIZADOS`. A conversão fica em cache para não repetir a consulta.
 - **Docker.** HA e Mosquitto sobem com um comando e a configuração do HA fica versionada no repositório.
+
