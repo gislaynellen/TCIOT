@@ -1,20 +1,16 @@
 # Home Assistant do projeto TCIOT.
 
-# Conjunto padrão de integrações (histórico, logbook, interface etc.). Não remover.
+# Conjunto padrão de integrações
 default_config:
 
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
 
-# O banco do histórico fica num volume do Docker, fora da pasta do Windows.
-# SQLite em pasta compartilhada com o Windows pode travar ou corromper.
-# Se usarem Home Assistant OS (VM ou Raspberry), apaguem este bloco.
 recorder:
   db_url: sqlite:////data/home-assistant_v2.db
   purge_keep_days: 7
 
-# Painel em YAML, versionado junto com o código.
 lovelace:
   dashboards:
     painel-tciot:
