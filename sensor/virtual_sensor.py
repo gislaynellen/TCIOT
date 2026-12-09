@@ -1,12 +1,9 @@
-"""Simulador da casa do projeto TCIOT.
+"""Simulador
 
 Publica temperatura e umidade da sala no MQTT e simula três dispositivos:
-ventilador, lâmpada e bomba. Os dispositivos mudam o clima simulado:
-o ventilador esfria a sala e a bomba aumenta a umidade.
+ventilador, lâmpada e bomba. 
 
 Cenários: normal, onda_calor, queda_umidade e falha.
-Troque o cenário pelo argumento --cenario ou pelo tópico casa/simulador/cenario/set
-(o painel do Home Assistant tem um seletor para isso).
 """
 
 import argparse
@@ -43,7 +40,6 @@ VELOCIDADE = 0.08  # fração da distância até o alvo percorrida a cada leitur
 
 
 class Casa:
-    """Estado da casa simulada."""
 
     def __init__(self, cenario):
         self.cenario = cenario
