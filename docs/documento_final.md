@@ -1,7 +1,7 @@
 # TCIOT: casa inteligente com agente LLM
 
 IMD0907, Tecnologias de Comunicação para Internet das Coisas. Unidade III.
-Gislayne Ellen e Luana Karolina. Dezembro de 2026.
+Gislayne Ellen e Luana Karoline. Dezembro de 2026.
 
 ## 1. O que construímos
 
