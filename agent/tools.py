@@ -1,8 +1,3 @@
-"""Ferramentas (tools) que o LLM pode chamar.
-
-Só as funções do dicionário REGISTRO podem ser executadas. Cada uma valida
-os próprios argumentos, então um pedido estranho do modelo vira erro, não ação.
-"""
 
 import inspect
 import json
