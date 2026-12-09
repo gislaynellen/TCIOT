@@ -1,7 +1,7 @@
 # TCIOT: casa inteligente com Home Assistant, MQTT, WhatsApp e agente LLM
 
 Projeto da Unidade III de IMD0907, Tecnologias de Comunicação para Internet das Coisas.
-Dupla: Gislayne Ellen e Luana Karolina.
+Dupla: Gislayne Ellen e Luana Karoline.
 
 Vídeo de apresentação: https://youtu.be/aReTDsN7ZjQ?feature=shared
 
@@ -37,7 +37,7 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Requisitos
 
-- Windows 10 ou 11 com Docker Desktop. No Linux ou macOS, use Docker e os comandos equivalentes.
+- Docker Compose
 - Python 3.12 ou mais novo
 - Node.js 20 ou mais novo
 - Um celular com chip e conta de WhatsApp secundária para o bot
@@ -122,7 +122,7 @@ Senhas, tokens e chaves ficam só no `.env`, que não é versionado. A sessão d
 ├── sensor/virtual_sensor.py    # simulador de sensor e dispositivos
 ├── bot/                        # ponte WhatsApp e MQTT (Node.js)
 ├── agent/                      # agente LLM, ferramentas e segurança (Python)
-└── docs/                       # arquitetura, documento final, análise comparativa e registro de IA
+└── docs/                       # arquitetura, documento final e registro de IA
 ```
 
 ## Uso de IA
