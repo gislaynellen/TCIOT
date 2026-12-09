@@ -1,8 +1,3 @@
-// Ponte entre WhatsApp e MQTT do projeto TCIOT.
-// O bot não decide nada. Ele só:
-//   1. ignora números fora de NUMEROS_AUTORIZADOS;
-//   2. repassa as mensagens recebidas para o tópico bot/entrada;
-//   3. envia pelo WhatsApp o que chega no tópico bot/saida.
 
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
@@ -17,7 +12,6 @@ const TOPICO_STATUS = 'bot/status';
 
 const soDigitos = (valor) => String(valor || '').replace(/\D/g, '');
 
-// Celulares do Brasil podem aparecer com ou sem o nono dígito no WhatsApp.
 function variantes(numero) {
   const n = soDigitos(numero);
   const lista = [n];
@@ -48,7 +42,7 @@ const mq = mqtt.connect(`mqtt://${process.env.MQTT_HOST || 'localhost'}:${proces
 });
 
 let whatsappPronto = false;
-const filaDeSaida = []; // mensagens que chegaram antes do WhatsApp ficar pronto
+const filaDeSaida = []; 
 
 mq.on('connect', () => {
   console.log('MQTT conectado.');
@@ -98,8 +92,7 @@ wa.on('disconnected', (motivo) => {
   mq.publish(TOPICO_STATUS, 'offline', { qos: 1, retain: true });
 });
 
-// O WhatsApp passou a usar LIDs (@lid) para esconder o telefone. O LID não serve
-// para autorizar ninguém: precisamos converter para o número real uma única vez.
+
 const telefonesPorLid = new Map();
 
 async function telefoneDoLid(lid) {
@@ -127,7 +120,6 @@ async function numeroDoRemetente(msg) {
     const contato = await msg.getContact();
     if (contato && contato.number) return soDigitos(contato.number);
   } catch {
-    // Sem contato: usa o id da conversa.
   }
   return soDigitos(jid.split('@')[0]);
 }
