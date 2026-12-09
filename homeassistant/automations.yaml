@@ -1,5 +1,5 @@
-# Automações fixas do TCIOT. Nenhuma delas depende do LLM nem do agente:
-# o Home Assistant publica direto em bot/saida e o bot entrega no WhatsApp.
+# Automações fixas em que nenhuma delas depende do LLM nem do agente:
+# o Home Assistant publica direto em bot/saida e o bot entrega no WhatsApp
 
 - id: tciot_alerta_temperatura_alta
   alias: "Alerta de temperatura alta"
