@@ -1,9 +1,3 @@
-"""Conversa com o agente pelo terminal, sem WhatsApp.
-
-Publica em bot/entrada como se fosse o bot e mostra tudo o que chega em bot/saida,
-inclusive os alertas automáticos do Home Assistant.
-Uso: python agent/conversar.py [--de 5584999999999]
-"""
 
 import argparse
 import json
