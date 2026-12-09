@@ -1,7 +1,3 @@
-"""Lista os modelos disponíveis na API configurada em LLM_BASE_URL.
-
-Use o nome que aparecer aqui em LLM_MODEL (e LLM_MODEL_B, para a análise comparativa).
-"""
 
 import sys
 
