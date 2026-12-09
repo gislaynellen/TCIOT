@@ -1,7 +1,3 @@
-// Teste do bot sem o agente.
-// Publica uma mensagem em bot/saida (o bot envia para os números autorizados)
-// e mostra por 60 segundos tudo o que chega em bot/entrada.
-// Uso: node teste.js [texto da mensagem]
 
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
