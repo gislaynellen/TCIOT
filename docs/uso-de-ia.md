@@ -27,8 +27,8 @@ Revisamos tudo o que a IA produziu.
 | 4 | Rascunhos de `README.md`, `docs/arquitetura.md` e `docs/documento_final.md` | Revisamos os textos e conferimos os dados contra o sistema rodando |
 | 4 | Ajustes finais no `README.md`, em `docs/arquitetura.md`, nas descrições de `homeassistant/automations.yaml` e no `.gitignore` | Passamos o `check_config`, recarregamos as automações e conferimos os textos contra o sistema |
 | 4 | `docs/documento_final.pdf` e prints em `docs/img/` | Conferimos as três páginas do PDF, o diagrama renderizado e as duas abas do painel |
-| 4 | Roteiro interno do vídeo (não versionado) | Revisamos o roteiro antes da gravação |
+| 4 | Roteiro interno do vídeo| Revisamos o roteiro antes da gravação |
 
 ## Decisões do grupo
 
-Decidimos sem IA: o escopo do projeto, a escolha do Home Assistant, Mosquitto, Python e Node.js, os quatro cenários do simulador, as regras de segurança (números autorizados, confirmação da bomba, limite de 10 min e allowlist), os dois desafios criativos e a gravação do vídeo. O assistente apoiou a implementação e os rascunhos. Revisamos e testamos tudo.
+Decidimos sem IA: o escopo do projeto, a escolha do Python e Node.js, os quatro cenários do simulador, as regras de segurança (números autorizados, confirmação da bomba, limite de 10 min e allowlist), o desafio criativo e a gravação do vídeo. O assistente apoiou a implementação e os rascunhos. Revisamos e testamos tudo.
