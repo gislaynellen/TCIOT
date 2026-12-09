@@ -1,5 +1,4 @@
-# Home Assistant + broker Mosquitto do projeto TCIOT.
-# Subir: docker compose up -d    Parar: docker compose down
+
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0
