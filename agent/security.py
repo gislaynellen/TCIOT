@@ -1,11 +1,11 @@
-"""Camada de segurança do agente.
+"""Requisito de segurança
 
 Reúne as regras que não dependem do LLM:
-- allowlist de dispositivos e tópicos MQTT;
-- números autorizados;
-- limite de mensagens por minuto;
-- confirmação de ações sensíveis;
-- log de auditoria.
+- allowlist de dispositivos e tópicos MQTT
+- números autorizados
+- limite de mensagens por minuto
+- confirmação de ações sensíveis
+- log de auditoria
 """
 
 import json
@@ -18,7 +18,7 @@ from datetime import datetime
 
 import config
 
-# Allowlist: o agente só controla estes dispositivos e só publica nestes tópicos.
+# Allowlist: o agente só controla estes dispositivos e só publica nestes tópicos
 DISPOSITIVOS = {
     "ventilador": {
         "entity_id": "switch.ventilador",
@@ -49,7 +49,6 @@ TOPICOS_PERMITIDOS = {d["topico"] for d in DISPOSITIVOS.values()}
 
 
 def estado_texto(chave, ligado):
-    """'ligado' ou 'ligada', conforme o nome do dispositivo."""
     final = "a" if DISPOSITIVOS[chave]["feminino"] else "o"
     return ("ligad" if ligado else "desligad") + final
 
@@ -78,7 +77,6 @@ def sem_acento(texto):
 
 
 def resolver_dispositivo(nome):
-    """Converte o nome dito pelo usuário na chave da allowlist, ou None."""
     chave = sem_acento(nome).lower().strip()
     return APELIDOS.get(chave)
 
@@ -88,7 +86,6 @@ def normalizar_numero(numero):
 
 
 def variantes_numero(numero):
-    """Celulares do Brasil podem aparecer com ou sem o nono dígito no WhatsApp."""
     n = normalizar_numero(numero)
     variantes = {n}
     if n.startswith("55") and len(n) == 13 and n[4] == "9":
@@ -120,7 +117,6 @@ class Seguranca:
         return bool(variantes_numero(numero) & self._autorizados)
 
     def dentro_do_limite(self, numero):
-        """Devolve (permitido, avisar). Avisa só na primeira mensagem bloqueada."""
         agora = time.monotonic()
         with self._trava:
             janela = self._janelas[numero]
@@ -139,7 +135,7 @@ class Seguranca:
             self._pendentes[numero] = (acao, time.monotonic() + self.confirmacao_segundos)
 
     def pegar_pendente(self, numero):
-        """Remove e devolve (acao, expirada). Sem pendência: (None, False)."""
+        """Remove e devolve (acao, expirada)"""
         with self._trava:
             item = self._pendentes.pop(numero, None)
         if item is None:
