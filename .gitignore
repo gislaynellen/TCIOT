@@ -35,26 +35,6 @@ mosquitto/log/
 agent/logs/
 agent/dados/
 
-# Guias de execução: receita passo a passo, não entram no repositório
-docs/guias/
-
-# Roteiro interno do vídeo: apoio da gravação, não entra no repositório
-docs/roteiro-video.md
-
-# Guia interno de estudo e apresentação: não entra no repositório
-docs/roteiro-apresentacao.md
-docs/roteiro-apresentacao.pdf
-
-# Análise comparativa gerada localmente: evidência interna, não entra no repositório
-docs/analise-comparativa.md
-
-# Configuração local do OpenCode (skills), não entra no repositório
-.opencode/
-
-# Configuração interna do agente de IA (não faz parte da entrega)
-AGENTS.md
-opencode.json
-
 # Arquivos de referência da disciplina (não fazem parte da entrega)
 /Projeto_Unidade_III_IoT_Agente_LLM.pdf
 /Atividade - Home Assistant - Simular Sensor.docx
