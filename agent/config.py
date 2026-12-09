@@ -1,4 +1,4 @@
-"""Configuração do agente. Os valores vêm do arquivo .env na raiz do repositório."""
+"""Configuração do agente"""
 
 import os
 from pathlib import Path
