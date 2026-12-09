@@ -1,8 +1,3 @@
-"""Conversa com o modelo de linguagem usando function calling.
-
-Funciona com qualquer API no padrão Chat Completions:
-a API configurada no .env, Ollama (http://localhost:11434/v1) ou LM Studio (http://localhost:1234/v1).
-"""
 
 import json
 from collections import deque
